@@ -1,0 +1,14 @@
+# One feed per line:  Display Name | Feed URL
+# Lines starting with # are ignored. Add, remove, or reorder freely.
+
+Vatican News | https://www.vaticannews.va/en.rss.xml
+Catholic News Agency | https://www.catholicnewsagency.com/rss/news.xml
+The Pillar | https://www.pillarcatholic.com/feed
+Crux | https://cruxnow.com/feed
+OSV News | https://www.osvnews.com/feed
+National Catholic Register | https://www.ncregister.com/feeds/general.rss
+
+# Ideas to add later (uncomment or paste your own):
+# Aleteia | https://aleteia.org/feed
+# America Magazine | https://www.americamagazine.org/rss-full-feed
+# Catholic Miscellany (Diocese of Charleston) | https://charlestondiocese.org/feed
