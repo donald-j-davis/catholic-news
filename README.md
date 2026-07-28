@@ -1,62 +1,52 @@
-# Catholic News Digest
+# Catholic Daily — Gospel & News
 
-A self-updating Catholic news page. A small Python script fetches RSS feeds
-from Catholic outlets, merges the headlines, and generates one clean HTML
-page. GitHub Actions rebuilds it every morning and GitHub Pages hosts it —
-no server, no database, no cost.
+A one-page site: today's Gospel reading at the top, a Catholic news roundup below.
 
-A small touch: the site's accent color follows the liturgical calendar —
-green in Ordinary Time, violet in Advent and Lent, gold in the Christmas
-and Easter seasons, red on Pentecost. It's computed automatically each day.
+- **Gospel section** runs entirely in the visitor's browser — it pulls today's
+  citation and feast day from the free Catholic Readings API, then displays the full
+  Gospel passage in the public-domain Douay-Rheims translation (bundled with the
+  site), with a link to USCCB for the NAB text read at Mass. Nothing to maintain.
+- **News section** is rebuilt every morning by GitHub Actions: `build_news.py` fetches
+  the RSS feeds listed at the top of that file, merges the 12 newest headlines, and
+  regenerates `index.html`.
 
-## Setup (about 10 minutes, one time)
+## Files
 
-1. **Create a free GitHub account** at github.com if you don't have one.
+| File | What it does |
+|---|---|
+| `template.html` | The page design; `<!--NEWS-->` marks where headlines go |
+| `build_news.py` | Fetches feeds, fills the template, writes `index.html` |
+| `douay-rheims-gospels.json` | Full text of the four Gospels (Douay-Rheims, public domain) |
+| `index.html` | The generated page GitHub Pages serves (auto-updated) |
+| `.github/workflows/build.yml` | Schedules the daily rebuild at 5 AM Eastern |
 
-2. **Create a new repository.** Click the "+" (top right) → "New repository."
-   Name it anything (e.g. `catholic-news`), set it to **Public**
-   (required for free GitHub Pages), and click "Create repository."
+## Setup (one time, ~10 minutes)
 
-3. **Upload these files.** On the new repo page, click
-   "uploading an existing file" and drag in everything from this folder —
-   `build.py`, `feeds.txt`, `README.md`, and the `.github` folder with the
-   workflow inside it. Commit the upload.
+1. Create a free account at github.com if you don't have one.
+2. Click **+ → New repository**. Name it anything (e.g. `catholic-daily`), keep it
+   **Public**, and create it.
+3. Click **uploading an existing file** and drag in everything from this folder —
+   including the `.github` folder. Commit.
+   - If your computer hides the `.github` folder or the web upload skips it, create
+     the file by hand: **Add file → Create new file**, type
+     `.github/workflows/build.yml` as the name, and paste in the contents.
+4. Go to **Settings → Pages**. Under *Build and deployment*, set Source to
+   **Deploy from a branch**, branch **main**, folder **/ (root)**. Save.
+5. Go to the **Actions** tab. If prompted, enable workflows. Then open
+   "Build daily news page" and click **Run workflow** to do the first news build.
+6. In a minute or two your site is live at
+   `https://YOUR-USERNAME.github.io/catholic-daily/`
 
-   *Note:* if your uploader flattens folders, you can instead create the
-   workflow file by hand: "Add file" → "Create new file," type
-   `.github/workflows/build.yml` as the name (the slashes create the
-   folders), and paste in the contents of build.yml.
+From then on it updates itself every morning. To change sources, edit the `FEEDS`
+list at the top of `build_news.py` right in the GitHub web editor — saving the edit
+triggers a rebuild automatically.
 
-4. **Turn on GitHub Pages.** In the repo: Settings → Pages →
-   under "Build and deployment," set **Source** to **GitHub Actions**.
+## Notes
 
-5. **Run it once.** Go to the Actions tab → "Build and deploy site" →
-   "Run workflow." In about a minute your site is live at
-   `https://YOURUSERNAME.github.io/catholic-news/`
-
-From then on it rebuilds itself every morning at 6:00 AM Eastern.
-
-## Everyday changes
-
-- **Add or remove a source:** edit `feeds.txt` (one line per feed), commit,
-  done. The site rebuilds automatically on every edit.
-- **Rename the site or change limits:** the settings are the constants at
-  the top of `build.py` (`SITE_TITLE`, `MAX_PER_SOURCE`, `MAX_TOTAL`, etc.).
-- **Change the schedule:** edit the `cron:` line in
-  `.github/workflows/build.yml`. Times are UTC.
-- **Custom domain** (optional, ~$12/yr): buy a domain, then
-  Settings → Pages → Custom domain, and follow GitHub's DNS instructions.
-
-## If a feed stops working
-
-The build never fails because of one bad feed — it just skips it and notes
-it in the Actions log. To check: Actions tab → latest run → "Build the
-page" step. If a source shows `!`, its feed URL has moved; find the new one
-(most sites list feeds at `/feed`, `/rss`, or a page called "RSS Feeds")
-and update `feeds.txt`.
-
-## A note on copyright
-
-This page shows headlines and short excerpts only, with every link going
-to the publisher's own site — the accepted use of public RSS feeds. Don't
-modify it to republish full article text without permission from the outlet.
+- Check the first Action run's log: each feed prints `ok` with an entry count. If one
+  shows 0 entries, its feed URL may have changed — swap in the outlet's current RSS
+  address.
+- The page shows headline + short snippet + link out, which is the standard
+  respectful way to aggregate; full articles stay on the publishers' sites.
+- A custom domain (e.g. from Porkbun, ~$12/yr) can be pointed at the site later
+  under **Settings → Pages → Custom domain**.
