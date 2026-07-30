@@ -17,6 +17,7 @@ A one-page site: today's Gospel reading at the top, a Catholic news roundup belo
 | `template.html` | The page design; `<!--NEWS-->` marks where headlines go |
 | `build_news.py` | Fetches feeds, fills the template, writes `index.html` |
 | `douay-rheims-gospels.json` | Full text of the four Gospels (Douay-Rheims, public domain) |
+| `reflections.json` | Your daily reflections, keyed by date (`"YYYY-MM-DD": "text"`) |
 | `index.html` | The generated page GitHub Pages serves (auto-updated) |
 | `.github/workflows/build.yml` | Schedules the daily rebuild at 5 AM Eastern |
 
@@ -40,6 +41,23 @@ A one-page site: today's Gospel reading at the top, a Catholic news roundup belo
 From then on it updates itself every morning. To change sources, edit the `FEEDS`
 list at the top of `build_news.py` right in the GitHub web editor — saving the edit
 triggers a rebuild automatically.
+
+## Writing daily reflections
+
+Open `reflections.json` in the GitHub web editor (pencil icon), add an entry for any
+date, and commit:
+
+```json
+{
+  "2026-07-28": "Today's reflection text...",
+  "2026-07-29": "Tomorrow's reflection text..."
+}
+```
+
+The page shows the entry matching the visitor's date, styled in a quiet block under
+the Gospel text. Days with no entry simply show no reflection — nothing breaks. You
+can write ahead in batches; keep entries separated by commas, with each date in
+quotes. Blank lines inside a reflection (written as `\n\n`) become paragraph breaks.
 
 ## Notes
 

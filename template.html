@@ -143,6 +143,25 @@
     color:var(--ink-soft);
     margin-bottom:16px;
   }
+  .reflection{
+    background:var(--paper-dim);
+    border:1px solid var(--line);
+    padding:24px 26px;
+    margin-top:20px;
+  }
+  .reflection .label{
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:10px;
+  }
+  .reflection p{
+    font-family:'Cormorant Garamond',serif;
+    font-size:18px;
+    line-height:1.65;
+  }
+  .reflection p + p{margin-top:12px}
   dl.other{border-top:1px solid var(--line);margin-bottom:8px}
   dl.other .row{
     display:flex;
@@ -229,6 +248,7 @@
     <div id="gospel">
       <div class="status">Loading today&rsquo;s readings&hellip;</div>
     </div>
+    <div id="reflection"></div>
   </section>
 
   <section>
@@ -407,6 +427,20 @@
   }).catch(()=>{
     document.getElementById('gospel').innerHTML = fallbackHtml();
   });
+
+  // ---- Daily reflection, written by the site editor in reflections.json ----
+  fetch('reflections.json')
+    .then(res => res.ok ? res.json() : null)
+    .then(all => {
+      if(!all) return;
+      const text = all[`${yyyy}-${mm}-${dd}`];
+      if(!text) return;
+      const paras = String(text).split(/\n\s*\n/)
+        .map(p => `<p>${esc(p.trim())}</p>`).join('');
+      document.getElementById('reflection').innerHTML =
+        `<div class="reflection"><div class="label">Reflection</div>${paras}</div>`;
+    })
+    .catch(()=>{ /* no reflection today — section stays hidden */ });
 })();
 </script>
 </body>
