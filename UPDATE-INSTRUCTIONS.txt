@@ -1,0 +1,52 @@
+UPDATING YOUR SITE — what changed and what to upload
+=====================================================
+
+Your repo already had a working setup: build.py reads feeds.txt and
+deploys the site/ folder to GitHub Pages. The ONLY reason the Gospel
+wasn't showing is that build.py was the old news-only version.
+
+This updated build.py does everything the old one did (same feeds.txt,
+same site/ deployment, same liturgical-season coloring) PLUS:
+  - fetches today's Gospel citation from the readings API
+  - embeds the full Gospel text from douay-rheims-gospels.json
+  - shows a reflection from reflections.json when one exists
+  - caps the news at the 12 newest headlines
+  - lays the page out as: "Catholic Daily" masthead, then two
+    equal-weight sections (Today's Gospel, Catholic News Roundup)
+
+No workflow change is needed. Your build.yml already runs build.py
+and deploys site/ — it will just start producing the new page.
+
+UPLOAD THESE THREE FILES to the repo ROOT (same folder as feeds.txt),
+replacing build.py:
+
+  1. build.py                     (replaces the old one)
+  2. douay-rheims-gospels.json    (new — the Gospel text)
+  3. reflections.json             (new — your daily reflections)
+
+STEPS
+  1. In your repo, click Add file -> Upload files.
+  2. Drag in the three files above. build.py overwrites the old one.
+  3. Commit to main.
+  4. Actions tab -> "Build and deploy site" -> Run workflow (or just
+     wait for the commit's automatic run). Wait for the green check.
+  5. Open your site and hard-refresh (Ctrl+F5 / Cmd+Shift+R).
+
+You should now see the Gospel with full Douay-Rheims text, the
+reflection beneath it, and 12 headlines below.
+
+CHECKING THE BUILD LOG
+  The build now prints a summary line, e.g.:
+    Wrote site/index.html — gospel: yes, reflection: yes, 12 headlines.
+  If it ever says "gospel: NO", the readings API didn't respond that
+  run; the page still builds and shows a USCCB link instead.
+
+WRITING REFLECTIONS
+  Edit reflections.json (pencil icon in GitHub). Add one line per day:
+    {
+      "2026-07-28": "Your reflection text...",
+      "2026-07-29": "Tomorrow's text..."
+    }
+  The page shows the entry matching the day. Days with no entry simply
+  show no reflection. The sample entry is a placeholder — rewrite it in
+  your own voice.
